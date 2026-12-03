@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ритм — личный планер</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="planner.css">
+</head>
+<body>
+<main class="planner">
+  <header class="greeting">
+    <h1>Добрый день, Иван!</h1>
+    <p>Четверг, 3 декабря · −4 °C, облачно</p>
+  </header>
+
+  <section aria-labelledby="week-title">
+    <h2 id="week-title">30 ноября – 6 декабря</h2>
+    <ul class="week-days">
+      <li class="day"><span>Пн</span> <strong>30</strong></li>
+      <li class="day"><span>Вт</span> <strong>01</strong></li>
+      <li class="day"><span>Ср</span> <strong>02</strong></li>
+      <li class="day selected" aria-current="date"><span>Чт</span> <strong>03</strong></li>
+      <li class="day"><span>Пт</span> <strong>04</strong></li>
+      <li class="day"><span>Сб</span> <strong>05</strong></li>
+      <li class="day"><span>Вс</span> <strong>06</strong></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="tasks-title">
+    <h2 id="tasks-title">Задачи на день</h2>
+    <div class="task-panel">
+      <div class="task-entry">
+        <label for="new-task">Новая задача</label>
+        <div class="entry-row">
+          <input id="new-task" type="text" placeholder="Например, собрать макет" readonly>
+          <button type="button" disabled>Добавить</button>
+        </div>
+      </div>
+      <ul class="task-list">
+        <li>
+          <label><input type="checkbox" disabled> Собрать блок с днями недели</label>
+        </li>
+        <li>
+          <label><input type="checkbox" disabled> Проверить отступы в макете</label>
+        </li>
+        <li>
+          <label><input type="checkbox" checked disabled> Создать папку проекта</label>
+        </li>
+      </ul>
+    </div>
+  </section>
+</main>
+</body>
+</html>

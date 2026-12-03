@@ -1,0 +1,200 @@
+:root {
+  --ink: #000;
+  --border: #dedede;
+}
+
+body { background: #fff; }
+a { color: inherit; }
+
+.site-header { background: #fff; color: #000; border-bottom: 1px solid var(--border); }
+
+.header-inner {
+  width: min(1120px, calc(100% - 32px));
+  min-height: 74px;
+  margin: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding: 12px 0;
+}
+
+nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px; }
+
+nav a {
+  padding: 8px 11px;
+  border-radius: 8px;
+  color: #333;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+nav a:hover { background: #eee; }
+nav a[aria-current="page"] { color: #fff; background: #000; }
+
+.lesson {
+  width: min(880px, calc(100% - 32px));
+  margin: 32px auto;
+  padding: clamp(18px, 4vw, 36px);
+  border-radius: 20px;
+  color: var(--ink);
+}
+
+
+
+.lesson {
+  background: #fff;
+  border: 1px solid var(--border);
+}
+
+.lesson h1 {
+  margin: 0;
+  font-size: clamp(28px, 5vw, 40px);
+  line-height: 1.12;
+  letter-spacing: -.04em;
+}
+
+.lesson h2 { margin: 26px 0 8px; font-size: 26px; letter-spacing: -.025em; }
+.lesson h3 { margin: 14px 0 6px; font-size: 16px; }
+.lesson p { max-width: 72ch; }
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 6px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: white;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.action:hover { background: #eee; }
+.action.primary { color: white; background: var(--ink); border-color: var(--ink); }
+.action.primary:hover { background: #333; }
+.lesson > .action { margin-top: 16px; }
+
+.steps { padding-left: 24px; }
+.steps li + li { margin-top: 10px; }
+
+details {
+  margin: 12px 0;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fafafa;
+}
+
+summary { cursor: pointer; font-weight: 700; }
+summary:hover { color: #444; }
+details .example { width: 100%; margin: 12px 0; padding: 16px; color: #191919; }
+.example section { margin-top: 0; }
+
+pre {
+  max-width: 100%;
+  overflow: auto;
+  padding: 14px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff;
+  tab-size: 2;
+}
+
+code, kbd { font-family: ui-monospace, monospace; font-size: .88em; }
+:not(pre) > code, kbd { background: #eee; padding: 2px 4px; border-radius: 4px; }
+:focus-visible { outline: 2px solid #000; outline-offset: 3px; }
+
+.code-block { position: relative; }
+.code-block pre { padding-top: 52px; }
+.copy-code {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  min-height: 34px;
+  padding: 4px 10px;
+  border: 1px solid #fff;
+  border-radius: 6px;
+  background: #000;
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.copy-code:hover { background: #333; }
+.copy-code:focus-visible { outline-color: #fff; outline-offset: -4px; }
+.code-comment { color: #c8c8c8; font-style: italic; }
+
+.resource-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(210px, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+}
+.resource {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  aspect-ratio: 1;
+  padding: 20px;
+  border: 1px solid #bbb;
+  border-radius: 12px;
+  color: #000;
+  text-decoration: none;
+}
+.resource:hover { background: #f3f3f3; border-color: #000; }
+.resource > span { font-size: 13px; color: #555; }
+.resource h2 { margin: 4px 0; }
+.resource p { margin: 0; }
+
+.assignment-link {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+}
+
+.optional {
+  margin: 24px 0;
+  padding: 16px 20px;
+  border: 1px solid #000;
+  border-radius: 12px;
+  background: #f5f5f5;
+}
+.optional h2 { margin-top: 0; }
+.optional p:last-child { margin-bottom: 0; }
+
+.resources { margin: 32px 24px; }
+.resources h1 { margin: 0; letter-spacing: -.04em; }
+
+.hints pre {
+  padding-top: 14px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+@media (max-width: 920px) {
+  .resource-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .resource { aspect-ratio: auto; min-height: 180px; }
+}
+
+@media (max-width: 600px) {
+  .header-inner { width: calc(100% - 24px); }
+  nav a { padding: 6px 8px; }
+
+  .lesson, .resources { margin-top: 16px; }
+  .resources { margin-inline: 16px; }
+  .resource-grid { margin-top: 16px; }
+
+  .assignment-link {
+    position: static;
+    margin: 0 16px 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .resource-grid { grid-template-columns: minmax(0, 1fr); }
+  .resource { min-height: 140px; }
+  details { padding-inline: 10px; }
+}

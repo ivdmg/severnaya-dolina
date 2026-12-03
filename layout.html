@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Каркас и стили — Северная долина</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="planner.css">
+  <link rel="stylesheet" href="guide.css">
+  <script src="copy-code.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <nav aria-label="Разделы задания">
+      <a href="index.html">Макет</a>
+      <a href="submit.html">Задание</a>
+      <a href="setup.html">Создание проекта</a>
+      <a href="layout.html" aria-current="page">Каркас и стили</a>
+      <a href="hints.html">Подсказки</a>
+      <a href="resources.html">Полезные материалы</a>
+    </nav>
+  </div>
+</header>
+<main class="lesson">
+  <h1>Настройте каркас и стили</h1>
+  <p>Опишите базовые правила в <code>style.css</code>. Проверьте, что <code>&lt;main&gt;</code> в вашем HTML имеет <code>class="planner"</code>. Класс в HTML связывает элемент с правилом <code>.planner</code> в CSS.</p>
+  <details open><summary>Базовые правила для style.css</summary><div class="code-block"><button class="copy-code" type="button" aria-live="polite" hidden>Скопировать</button><pre tabindex="0"><code>* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font: 16px/1.5 &quot;Inter&quot;, Arial, sans-serif;
+  color: #191919;
+  background: #f7f7f7;
+}
+
+.planner {
+  width: calc(100% - 32px);
+  max-width: 880px;
+  margin: 32px auto;
+  padding: 32px;
+  background: white;
+  border: 1px solid #e3e3e3;
+  border-radius: 20px;
+}
+
+.planner h1, .planner h2, .planner p { margin: 0; }
+
+.planner h2 {
+  font-size: 26px;
+  letter-spacing: -.02em;
+}
+
+.planner section { margin-top: 24px; }</code></pre></div></details>
+  <ul class="steps">
+    <li><code>max-width: 880px</code> ограничивает ширину планера. <code>margin: 32px auto</code> ставит его по центру.</li>
+    <li><code>padding</code> задаёт внутренний отступ, а <code>box-sizing</code> учитывает отступ и рамку при расчёте ширины.</li>
+    <li><code>letter-spacing: -.02em</code> уменьшает расстояние между буквами на 2% от размера шрифта. Для приветствия используйте <code>-.04em</code>.</li>
+  </ul>
+  <p>Напишите блоки по подсказкам между <code>&lt;main class="planner"&gt;</code> и <code>&lt;/main&gt;</code>. CSS каждого блока дописывайте в конец <code>style.css</code>.</p>
+  <a class="action primary" href="hints.html">Перейти к подсказкам</a>
+</main>
+</body>
+</html>

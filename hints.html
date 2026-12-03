@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Подсказки — Северная долина</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="planner.css">
+  <link rel="stylesheet" href="guide.css">
+  <script src="protect-examples.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <nav aria-label="Разделы задания">
+      <a href="index.html">Макет</a>
+      <a href="submit.html">Задание</a>
+      <a href="setup.html">Создание проекта</a>
+      <a href="layout.html">Каркас и стили</a>
+      <a href="hints.html" aria-current="page">Подсказки</a>
+      <a href="resources.html">Полезные материалы</a>
+    </nav>
+  </div>
+</header>
+<main class="lesson hints">
+  <h1>Соберите планер по блокам</h1>
+  <p>Открывайте блоки по порядку. В каждом есть образец, разметка и стили. После каждого шага сохраните файлы и обновите страницу.</p>
+<details id="greeting" class="hint"><summary>Приветствие и подпись</summary>
+  <p>Создайте блок приветствия первым внутри <code>&lt;main&gt;</code>. Дату и погоду напишите вручную.</p>
+  <div class="planner example"><header class="greeting">
+  <h1>Добрый день, Иван!</h1>
+  <p>Четверг, 3 декабря · −4 °C, облачно</p>
+</header></div>
+  <h3>HTML</h3><div class="code-block"><pre tabindex="0"><code>&lt;header class=&quot;greeting&quot;&gt;
+  &lt;h1&gt;Добрый день, Иван!&lt;/h1&gt;
+  &lt;p&gt;Четверг, 3 декабря · −4 °C, облачно&lt;/p&gt;
+&lt;/header&gt;</code></pre></div>
+  <p><code>&lt;header&gt;</code> объединяет вводные элементы планера. <code>&lt;h1&gt;</code> задаёт главный заголовок экрана, а <code>&lt;p&gt;</code> подходит для короткой подписи с датой и погодой.</p>
+  <h3>CSS</h3><div class="code-block"><pre tabindex="0"><code>.greeting h1 {
+  font-size: 52px;
+  line-height: 1.08;
+  letter-spacing: -.04em;
+}
+
+.greeting p {
+  margin-top: 8px;
+  color: #616161;
+}</code></pre></div>
+  <p><code>line-height</code> задаёт высоту строки, а <code>letter-spacing</code> сближает буквы в крупном заголовке. Отступ над подписью задаёт <code>margin-top</code>.</p>
+</details>
+<details id="week" class="hint"><summary>Подзаголовок и карточки недели</summary>
+  <p>Создайте секцию после приветствия. Напишите остальные дни по образцу понедельника. Задайте число колонок в CSS, а четвергу добавьте класс <code>selected</code>.</p>
+  <div class="planner example"><section aria-labelledby="week-title">
+  <h2 id="week-title">30 ноября – 6 декабря</h2>
+  <ul class="week-days">
+    <li class="day"><span>Пн</span> <strong>30</strong></li>
+    <li class="day"><span>Вт</span> <strong>01</strong></li>
+    <li class="day"><span>Ср</span> <strong>02</strong></li>
+    <li class="day selected" aria-current="date"><span>Чт</span> <strong>03</strong></li>
+    <li class="day"><span>Пт</span> <strong>04</strong></li>
+    <li class="day"><span>Сб</span> <strong>05</strong></li>
+    <li class="day"><span>Вс</span> <strong>06</strong></li>
+  </ul>
+</section></div>
+  <h3>HTML</h3><div class="code-block"><pre tabindex="0"><code>&lt;section aria-labelledby=&quot;week-title&quot;&gt;
+  &lt;h2 id=&quot;week-title&quot;&gt;30 ноября – 6 декабря&lt;/h2&gt;
+  &lt;ul class=&quot;week-days&quot;&gt;
+    &lt;li class=&quot;day&quot;&gt;&lt;span&gt;Пн&lt;/span&gt; &lt;strong&gt;30&lt;/strong&gt;&lt;/li&gt;
+    <span class="code-comment">&lt;!-- Добавьте ещё шесть дней, со вторника по воскресенье.
+         У четверга добавьте класс selected и aria-current=&quot;date&quot;. --&gt;</span>
+  &lt;/ul&gt;
+&lt;/section&gt;</code></pre></div>
+  <p><code>&lt;section&gt;</code> выделяет самостоятельный блок. <code>&lt;h2&gt;</code> даёт ему заголовок, а <code>aria-labelledby</code> связывает секцию с его <code>id</code>. Дни образуют список <code>&lt;ul&gt;</code>, где у каждого дня свой <code>&lt;li&gt;</code>. Внутри <code>&lt;strong&gt;</code> выделяет число.</p>
+  <h3>CSS</h3><div class="code-block"><pre tabindex="0"><code>.week-days {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr)); <span class="code-comment">/* Замените 1 на число дней в неделе */</span>
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+}
+
+.day {
+  display: grid;
+  place-content: center;
+  text-align: center;
+  min-height: 84px;
+  border: 1px solid #e3e3e3;
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+.day strong { font-size: 26px; }
+.day:hover { background: #f7f7f7; }
+
+.day.selected {
+  background: #191919;
+  color: white;
+}</code></pre></div>
+  <p>Grid размещает дни по колонкам одинаковой ширины. <code>gap</code> задаёт расстояние между карточками. Селектор <code>.day.selected</code> применяется к карточке с обоими классами. Псевдокласс <code>:hover</code> меняет фон, когда на карточку наведён курсор.</p>
+</details>
+<details id="entry" class="hint"><summary>Поле и кнопка</summary>
+  <p>Создайте секцию задач после недели. На следующем шаге напишите список внутри <code>.task-panel</code> сразу после <code>.task-entry</code>.</p>
+  <div class="planner example"><h2>Задачи на день</h2><div class="task-panel"><div class="task-entry">
+  <label for="new-task">Новая задача</label>
+  <div class="entry-row">
+    <input id="new-task" type="text" placeholder="Например, собрать макет" readonly>
+    <button type="button" disabled>Добавить</button>
+  </div>
+</div></div></div>
+  <h3>HTML</h3><div class="code-block"><pre tabindex="0"><code>&lt;section aria-labelledby=&quot;tasks-title&quot;&gt;
+  &lt;h2 id=&quot;tasks-title&quot;&gt;Задачи на день&lt;/h2&gt;
+  &lt;div class=&quot;task-panel&quot;&gt;
+    &lt;div class=&quot;task-entry&quot;&gt;
+      &lt;label for=&quot;new-task&quot;&gt;Новая задача&lt;/label&gt;
+      &lt;div class=&quot;entry-row&quot;&gt;
+        &lt;input id=&quot;new-task&quot; type=&quot;text&quot; placeholder=&quot;Например, собрать макет&quot; readonly&gt;
+        &lt;button type=&quot;button&quot; disabled&gt;Добавить&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    <span class="code-comment">&lt;!-- Здесь напишите список задач по следующей подсказке --&gt;</span>
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre></div>
+  <p><code>&lt;label&gt;</code> подписывает поле. Значение <code>for</code> совпадает с <code>id</code> поля. <code>placeholder</code> показывает пример ввода, <code>readonly</code> оставляет поле доступным для чтения, а <code>disabled</code> отключает кнопку.</p>
+  <h3>CSS</h3><div class="code-block"><pre tabindex="0"><code>.task-entry {
+  margin-top: 14px;
+  padding: 10px 12px;
+  background: #f7f7f7;
+}
+
+.task-entry label { font-size: 14px; }
+
+.task-panel {
+  overflow: hidden;
+  margin-top: 12px;
+  border: 1px solid #e3e3e3;
+  border-radius: 14px;
+}
+
+.task-panel .task-entry { margin-top: 0; }
+
+.entry-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.entry-row input, .entry-row button {
+  border: 1px solid #e3e3e3;
+  border-radius: 8px;
+  padding: 0 10px;
+  font: inherit;
+  font-size: 14px;
+}
+
+.entry-row input {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  background: white;
+}
+
+.entry-row button {
+  height: 38px;
+  background: #191919;
+  color: white;
+}</code></pre></div>
+  <p><code>display: flex</code> ставит поле и кнопку в одну строку. <code>flex: 1</code> отдаёт полю свободное место между краем строки и кнопкой.</p>
+</details>
+<details id="rows" class="hint"><summary>Строки задач</summary>
+  <p>Создайте список на месте комментария внутри <code>.task-panel</code>. Напишите три задачи, используя первую строку как образец.</p>
+  <div class="planner example"><div class="task-panel"><ul class="task-list">
+  <li>
+    <label><input type="checkbox" disabled> Собрать блок с днями недели</label>
+  </li>
+  <li>
+    <label><input type="checkbox" disabled> Проверить отступы в макете</label>
+  </li>
+  <li>
+    <label><input type="checkbox" checked disabled> Создать папку проекта</label>
+  </li>
+</ul></div></div>
+  <h3>HTML</h3><div class="code-block"><pre tabindex="0"><code>&lt;ul class=&quot;task-list&quot;&gt;
+  &lt;li&gt;
+    &lt;label&gt;&lt;input type=&quot;checkbox&quot; disabled&gt; Собрать блок с днями недели&lt;/label&gt;
+  &lt;/li&gt;
+  <span class="code-comment">&lt;!-- Добавьте ещё две задачи. У последней поставьте checked. --&gt;</span>
+&lt;/ul&gt;</code></pre></div>
+  <p><code>&lt;ul&gt;</code> подходит для перечня дел без нумерации. Каждый <code>&lt;li&gt;</code> содержит подпись и чекбокс. <code>checked</code> показывает галочку, а <code>disabled</code> фиксирует состояние в статичном макете.</p>
+  <h3>CSS</h3><div class="code-block"><pre tabindex="0"><code>.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.task-list label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 6px 12px;
+  border-top: 1px solid #e3e3e3;
+  font-size: 14px;
+}
+
+.task-list input[type="checkbox"] {
+  accent-color: black;
+}
+
+.task-list label:has(input:checked) {
+  color: #616161;
+  text-decoration: line-through;
+}</code></pre></div>
+  <p><code>border-top</code> разделяет строки. Селектор <code>label:has(input:checked)</code> находит подпись с отмеченным чекбоксом, а <code>text-decoration: line-through</code> зачёркивает текст.</p>
+</details>
+  <a class="action primary" href="submit.html">Открыть задание</a>
+</main>
+</body>
+</html>

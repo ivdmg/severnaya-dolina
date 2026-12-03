@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Создание проекта — Северная долина</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="planner.css">
+  <link rel="stylesheet" href="guide.css">
+  <script src="copy-code.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <nav aria-label="Разделы задания">
+      <a href="index.html">Макет</a>
+      <a href="submit.html">Задание</a>
+      <a href="setup.html" aria-current="page">Создание проекта</a>
+      <a href="layout.html">Каркас и стили</a>
+      <a href="hints.html">Подсказки</a>
+      <a href="resources.html">Полезные материалы</a>
+    </nav>
+  </div>
+</header>
+<main class="lesson">
+  <h1>Создайте проект в VS Code</h1>
+  <ol class="steps">
+    <li>Создайте на компьютере папку <code>planner</code>. В VS Code выберите <b>File → Open Folder…</b> и откройте эту папку.</li>
+    <li>В панели <b>Explorer</b> нажмите <b>New File</b> и создайте два файла рядом: <code>index.html</code> и <code>style.css</code>.</li>
+    <li>Напишите каркас по примеру ниже в <code>index.html</code> и сохраните файл через <kbd>Ctrl</kbd> + <kbd>S</kbd> или <kbd>⌘</kbd> + <kbd>S</kbd> на Mac.</li>
+    <li>Откройте <code>index.html</code> двойным щелчком в Проводнике или Finder. Пока страница пустая. После изменений сохраняйте файлы и обновляйте вкладку браузера.</li>
+  </ol>
+  <details open><summary>Каркас index.html</summary><div class="code-block"><button class="copy-code" type="button" aria-live="polite" hidden>Скопировать</button><pre tabindex="0"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;ru&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Ритм — личный планер&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap&quot;&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main class=&quot;planner&quot;&gt;
+    &lt;!-- Здесь будут блоки планера --&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></details>
+  <h2>Что означает каркас</h2>
+  <ul class="steps">
+    <li><code>&lt;!doctype html&gt;</code> сообщает браузеру, что страницу нужно отобразить по современным правилам HTML.</li>
+    <li><code>&lt;html lang="ru"&gt;</code> указывает язык страницы. Он помогает программам чтения с экрана правильно произносить текст.</li>
+    <li>В <code>&lt;head&gt;</code> находится информация о странице. <code>charset="utf-8"</code> позволяет корректно показать кириллицу, а <code>&lt;title&gt;</code> задаёт имя вкладки браузера.</li>
+    <li>В <code>&lt;body&gt;</code> находится видимая часть страницы. <code>&lt;main&gt;</code> выделяет её основное содержимое: экран планера.</li>
+  </ul>
+  <h2>Как подключаются стили и шрифт</h2>
+  <p>Обе строки <code>&lt;link&gt;</code> уже находятся внутри <code>&lt;head&gt;</code>. Первая загружает Inter через Google Fonts. Вторая подключает ваш <code>style.css</code> из той же папки. Шрифт начнёт применяться, когда вы укажете его в свойстве <code>font</code> в CSS. Без сети браузер выберет Arial или системный гротеск.</p>
+  <details><summary>Как добавить свою иконку или картинку</summary>
+  <p>Пример планера обходится текстом. Если захотите добавить значок к погоде, создайте рядом с HTML папку <code>images</code>, поместите туда свой файл <code>cloud.svg</code> и опишите изображение тегом из примера перед температурой. Пустой <code>alt</code> подходит, когда слово «облачно» уже есть рядом.</p>
+  <div class="code-block"><button class="copy-code" type="button" aria-live="polite" hidden>Скопировать</button><pre tabindex="0"><code>&lt;img src=&quot;images/cloud.svg&quot; alt=&quot;&quot; width=&quot;16&quot; height=&quot;16&quot;&gt;</code></pre></div></details>
+  <a class="action primary" href="layout.html">Перейти к каркасу</a>
+</main>
+</body>
+</html>
